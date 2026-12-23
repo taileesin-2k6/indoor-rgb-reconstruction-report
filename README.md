@@ -28,8 +28,8 @@ MuSHRoom ghi hình các phòng thật bằng iPhone và có mesh tham chiếu t�
 | Scene | Vai trò | RGB | FARO | Baseline |
 | --- | --- | --- | --- | --- |
 | `kokko` | Phát triển baseline | 428 ảnh | Đã nhập | Brush và MVS hoàn tất |
-| `sauna` | Kiểm thử độc lập 1 | 702 ảnh | Đang tải | Brush đã xuất PLY |
-| `activity` | Kiểm thử độc lập 2 | 759 ảnh | Đang tải | Đang chạy Brush |
+| `sauna` | Kiểm thử độc lập 1 | 702 ảnh | Đã nhập | Brush hoàn tất · MVS đang chạy |
+| `activity` | Kiểm thử độc lập 2 | 759 ảnh | Đang tải | Brush hoàn tất · MVS trong hàng chạy |
 
 Cấu hình lượt chạy đầu dùng cạnh ảnh tối đa 960 px cho SfM và Brush, 750.000 Gaussian, 12.000 bước huấn luyện và cạnh ảnh tối đa 640 px cho MVS. Pipeline lấy mẫu mức dùng bộ nhớ toàn GPU mỗi 250 ms.
 
@@ -57,7 +57,7 @@ Ví dụ lấy ảnh có PSNR trung vị trong bảy góc nhìn định vị đ�
 | Scene | Frame train đăng ký | Frame test định vị | PSNR | SSIM | Điểm MVS |
 | --- | --- | --- | --- | --- | --- |
 | sauna | 111 / 131 | 7 / 19 | 15,58 dB | 0,624 | Đang chờ chạy |
-| activity | 117 / 131 | 4 / 19 | Đang chạy | Đang chạy | Đang chờ chạy |
+| activity | 117 / 131 | 4 / 19 | 14,05 dB | 0,514 | Đang chờ chạy |
 
 ## Đánh giá hình ảnh và hình học
 
@@ -67,7 +67,7 @@ Mỗi nhóm tám khoảng lấy mẫu giữ lại một ảnh RGB. SfM chỉ dù
 
 ### Hình học so với bản quét laser
 
-Ước lượng Sim(3) từ các cặp tâm camera đã được đưa về hệ FARO trong bước đánh giá. Tâm camera tham chiếu và phép căn chỉnh do dataset cung cấp chỉ được đọc ở bước này. Báo cáo Accuracy, Completeness, Chamfer L1 và F-score ở 2, 5 và 10 cm. Dùng point cloud hợp nhất của MVS hoặc mesh bề mặt. Chỉ số Completeness phụ thuộc vào phần mesh laser mà video đã quan sát. 2DGS được lên lịch sau khi baseline ổn định.
+Ước lượng Sim(3) từ các cặp tâm camera đã được đưa về hệ FARO trong bước đánh giá. Tâm camera tham chiếu và phép căn chỉnh do dataset cung cấp chỉ được đọc ở bước này. Báo cáo Accuracy, Completeness, Chamfer L1 và F-score ở 2, 5 và 10 cm. Dùng point cloud hợp nhất của MVS hoặc mesh bề mặt. Chỉ số Completeness phụ thuộc vào phần mesh laser mà video đã quan sát. 2DGS được huấn luyện 7.000 bước trên mô hình SfM incremental của kokko rồi trích bề mặt bằng TSDF.
 
 ### Hình học trên kokko
 
@@ -75,8 +75,15 @@ Mỗi nhóm tám khoảng lấy mẫu giữ lại một ảnh RGB. SfM chỉ dù
 | --- | --- | --- | --- | --- | --- |
 | Incremental · MVS | 0,025 m | 0,137 m | 0,959 m | 1,097 m | 0,309 |
 | Global · MVS | 2,189 m | 0,733 m | 2,834 m | 3,567 m | 0,000 |
-| Incremental · 2DGS | Đang huấn luyện | Chưa đo | Chưa đo | Chưa đo | Chưa đo |
+| Incremental · 2DGS mặc định | 0,025 m | 0,342 m | 1,902 m | 2,243 m | 0,00013 |
+| Incremental · 2DGS trích lại mesh | 0,025 m | 0,463 m | 0,548 m | 1,011 m | 0,182 |
 
 RMSE 2,189 m trên lượt global cho thấy phép Sim(3) không khớp tốt với các tâm camera tham chiếu. Đối chứng MVS và 2DGS dùng cùng mô hình SfM incremental. Accuracy và Completeness trong bảng là khoảng cách trung bình hai chiều, tính bằng mét.
+
+Trong 2DGS mặc định, ngưỡng cắt TSDF là 0,96 đơn vị SfM. Trích lại từ cùng checkpoint ở ngưỡng 12,15, tức phân vị 99 của độ sâu quan sát được từ COLMAP, cải thiện Completeness từ 1,902 m xuống 0,548 m. So với MVS, lượt trích lại phủ nhiều bề mặt hơn nhưng có sai số Accuracy lớn hơn và F-score 5 cm thấp hơn. Thử nghiệm ngưỡng này được thực hiện trên cảnh phát triển.
+
+![So sánh hình học Kokko từ MVS, 2DGS mặc định và 2DGS dùng ngưỡng độ sâu SfM](media/kokko-geometry.png)
+
+Cùng góc nhìn và cùng khung tọa độ SfM của kokko. Dữ liệu được lấy mẫu và hiển thị trong khung cố định theo vùng trung tâm của point cloud MVS.
 
 Ảnh kiểm thử ở gần quỹ đạo video nên phép đo phản ánh chất lượng nội suy góc nhìn. Báo cáo số ảnh định vị được để thể hiện phạm vi của PSNR và SSIM.

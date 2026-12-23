@@ -47,3 +47,6 @@ footer { padding-block: 1.6rem; color: var(--muted); font-size: .9rem }
 .visual-comparison figure { margin: 0; overflow: hidden; background: #eeefe5 }
 .visual-comparison img { display: block; width: 100%; height: auto }
 .visual-comparison figcaption { padding: .55rem .8rem }
+.geometry-figure { margin: 1.5rem 0; background: #eeefe5 }
+.geometry-figure img { display: block; width: 100%; height: auto }
+.geometry-figure figcaption { padding: .55rem .8rem }
