@@ -27,11 +27,30 @@ MuSHRoom ghi hình các phòng thật bằng iPhone và có mesh tham chiếu t�
 
 | Scene | Vai trò | RGB | FARO | Baseline |
 | --- | --- | --- | --- | --- |
-| `kokko` | Phát triển baseline | Đang nhập | Đang nhập | Chờ RGB |
-| `sauna` | Kiểm thử độc lập 1 | Trong hàng tải | Trong hàng tải | Chờ RGB |
-| `activity` | Kiểm thử độc lập 2 | Trong hàng tải | Trong hàng tải | Chờ RGB |
+| `kokko` | Phát triển baseline | 428 ảnh đã nhập | Đang tải | Brush và MVS đã xuất mô hình |
+| `sauna` | Kiểm thử độc lập 1 | Đang tải | Đang tải | Chờ RGB |
+| `activity` | Kiểm thử độc lập 2 | Đang tải | Đang tải | Chờ RGB |
 
 Cấu hình lượt chạy đầu dùng cạnh ảnh tối đa 960 px cho SfM và Brush, 750.000 Gaussian, 12.000 bước huấn luyện và cạnh ảnh tối đa 640 px cho MVS. Pipeline lấy mẫu mức dùng bộ nhớ toàn GPU mỗi 250 ms.
+
+### Kết quả bước đầu trên kokko
+
+| Mapper COLMAP | Frame train đăng ký | Frame test định vị | PSNR | SSIM | Điểm MVS |
+| --- | --- | --- | --- | --- | --- |
+| Incremental | 35 / 131 | 7 / 19 | 17,75 dB | 0,720 | 110.150 |
+| Global | 108 / 131 | 10 / 19 | Đang chạy | Đang chạy | Đang chạy |
+
+Hai lượt dùng cùng 150 ảnh lấy mẫu đều. Hàng incremental dùng cụm SfM lớn nhất trong bốn cụm. Hàng global có một cụm. Điểm ảnh của hàng incremental chỉ tính trên 7 ảnh kiểm thử định vị được.
+
+![Ảnh iPhone giữ lại của kokko](media/kokko-rgb.jpg)
+
+Ảnh iPhone giữ lại
+
+![Ảnh kokko do Brush render từ mô hình incremental](media/kokko-brush.jpg)
+
+Brush · Lượt incremental
+
+Ví dụ lấy ảnh có PSNR trung vị trong bảy góc nhìn định vị được. Ảnh RGB thuộc [MuSHRoom của Xuqian Ren, CC BY 4.0](https://zenodo.org/records/10230733).
 
 ## Đánh giá hình ảnh và hình học
 

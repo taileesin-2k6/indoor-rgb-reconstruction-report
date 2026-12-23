@@ -43,15 +43,31 @@
           <thead><tr><th scope="col">Scene</th><th scope="col">Vai trò</th><th scope="col">RGB</th><th scope="col">FARO</th><th scope="col">Baseline</th></tr></thead>
           <tbody>
             <!-- scene-results -->
-            <tr><th scope="row"><code>kokko</code></th><td>Phát triển baseline</td><td>Đang nhập</td><td>Đang nhập</td><td>Chờ RGB</td></tr>
-            <tr><th scope="row"><code>sauna</code></th><td>Kiểm thử độc lập 1</td><td>Trong hàng tải</td><td>Trong hàng tải</td><td>Chờ RGB</td></tr>
-            <tr><th scope="row"><code>activity</code></th><td>Kiểm thử độc lập 2</td><td>Trong hàng tải</td><td>Trong hàng tải</td><td>Chờ RGB</td></tr>
+            <tr><th scope="row"><code>kokko</code></th><td>Phát triển baseline</td><td>428 ảnh đã nhập</td><td>Đang tải</td><td>Brush và MVS đã xuất mô hình</td></tr>
+            <tr><th scope="row"><code>sauna</code></th><td>Kiểm thử độc lập 1</td><td>Đang tải</td><td>Đang tải</td><td>Chờ RGB</td></tr>
+            <tr><th scope="row"><code>activity</code></th><td>Kiểm thử độc lập 2</td><td>Đang tải</td><td>Đang tải</td><td>Chờ RGB</td></tr>
             <!-- /scene-results -->
           </tbody>
         </table>
       </div>
       <p>Cấu hình lượt chạy đầu dùng cạnh ảnh tối đa 960 px cho SfM và Brush, 750.000 Gaussian, 12.000 bước huấn luyện và cạnh ảnh tối đa 640 px cho MVS. Pipeline lấy mẫu mức dùng bộ nhớ toàn GPU mỗi 250 ms.</p>
       <!-- measured-results -->
+      <h3>Kết quả bước đầu trên kokko</h3>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Mapper COLMAP</th><th scope="col">Frame train đăng ký</th><th scope="col">Frame test định vị</th><th scope="col">PSNR</th><th scope="col">SSIM</th><th scope="col">Điểm MVS</th></tr></thead>
+          <tbody>
+            <tr><td>Incremental</td><td>35 / 131</td><td>7 / 19</td><td>17,75 dB</td><td>0,720</td><td>110.150</td></tr>
+            <tr><td>Global</td><td>108 / 131</td><td>10 / 19</td><td>Đang chạy</td><td>Đang chạy</td><td>Đang chạy</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Hai lượt dùng cùng 150 ảnh lấy mẫu đều. Hàng incremental dùng cụm SfM lớn nhất trong bốn cụm. Hàng global có một cụm. Điểm ảnh của hàng incremental chỉ tính trên 7 ảnh kiểm thử định vị được.</p>
+      <div class="grid visual-comparison">
+        <figure><img src="media/kokko-rgb.jpg" alt="Ảnh iPhone giữ lại của kokko"><figcaption>Ảnh iPhone giữ lại</figcaption></figure>
+        <figure><img src="media/kokko-brush.jpg" alt="Ảnh kokko do Brush render từ mô hình incremental"><figcaption>Brush · Lượt incremental</figcaption></figure>
+      </div>
+      <p>Ví dụ lấy ảnh có PSNR trung vị trong bảy góc nhìn định vị được. Ảnh RGB thuộc <a href="https://zenodo.org/records/10230733">MuSHRoom của Xuqian Ren, CC BY 4.0</a>.</p>
       <!-- /measured-results -->
     </section>
 
