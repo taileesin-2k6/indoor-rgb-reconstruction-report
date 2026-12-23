@@ -18,7 +18,7 @@
       <p class="eyebrow">Báo cáo tiến độ · 23/12/2026</p>
       <h1>Tái tạo phòng 3D<br>từ một video RGB</h1>
       <p class="subtitle" lang="en">High-Fidelity Indoor 3D Reconstruction from Monocular RGB Video Using Structure-from-Motion and Gaussian Splatting</p>
-      <p class="status"><span></span> MuSHRoom · Baseline RGB iPhone</p>
+      <p class="status"><span></span> MuSHRoom · Baseline ba cảnh</p>
     </div>
   </section>
   <div class="wrap contents">
@@ -37,20 +37,21 @@
 
     <section id="experiments">
       <h2>Thực nghiệm</h2>
+      <p><a href="benchmark.csv">Tải bảng benchmark CSV</a></p>
       <p>MuSHRoom ghi hình các phòng thật bằng iPhone và có mesh tham chiếu từ máy quét FARO. Cả ba cảnh đã chọn có gói RGB iPhone trong danh sách phát hành. <a href="https://zenodo.org/records/10230733">Bản phát hành RGB iPhone</a> · <a href="https://github.com/TUTvision/MuSHRoom">Tài liệu dataset</a></p>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Scene</th><th scope="col">Vai trò</th><th scope="col">RGB</th><th scope="col">FARO</th><th scope="col">Baseline</th></tr></thead>
           <tbody>
             <!-- scene-results -->
-            <tr><th scope="row"><code>kokko</code></th><td>Phát triển baseline</td><td>428 ảnh</td><td>Đã nhập</td><td>Brush và MVS hoàn tất</td></tr>
-            <tr><th scope="row"><code>sauna</code></th><td>Kiểm thử độc lập 1</td><td>702 ảnh</td><td>Đã nhập</td><td>Brush hoàn tất · MVS đang chạy</td></tr>
-            <tr><th scope="row"><code>activity</code></th><td>Kiểm thử độc lập 2</td><td>759 ảnh</td><td>Đang tải</td><td>Brush hoàn tất · MVS trong hàng chạy</td></tr>
+            <tr><td>kokko</td><td>Phát triển baseline</td><td>428 ảnh</td><td>Đã nhập</td><td>Brush và MVS hoàn tất</td></tr>
+            <tr><td>sauna</td><td>Kiểm thử độc lập 1</td><td>702 ảnh</td><td>Đã nhập</td><td>Brush và MVS hoàn tất</td></tr>
+            <tr><td>activity</td><td>Kiểm thử độc lập 2</td><td>759 ảnh</td><td>Đã nhập</td><td>Brush và MVS hoàn tất</td></tr>
             <!-- /scene-results -->
           </tbody>
         </table>
       </div>
-      <p>Cấu hình lượt chạy đầu dùng cạnh ảnh tối đa 960 px cho SfM và Brush, 750.000 Gaussian, 12.000 bước huấn luyện và cạnh ảnh tối đa 640 px cho MVS. Pipeline lấy mẫu mức dùng bộ nhớ toàn GPU mỗi 250 ms.</p>
+      <p>Cấu hình lượt chạy đầu dùng cạnh ảnh tối đa 960 px cho SfM và Brush, 750.000 Gaussian, 12.000 bước huấn luyện và cạnh ảnh tối đa 640 px cho MVS. Pipeline lấy mẫu mức dùng bộ nhớ toàn GPU mỗi 250 ms. Đỉnh tổng bộ nhớ quan sát được là 3.557 MiB trên GPU có 8.151 MiB. Một số lượt chạy chồng lấp trên GPU, nên số đo là mức dùng toàn thiết bị tại thời điểm lấy mẫu.</p>
       <!-- measured-results -->
       <h3>Kết quả bước đầu trên kokko</h3>
       <div class="table-scroll">
@@ -74,8 +75,8 @@
           <thead><tr><th scope="col">Scene</th><th scope="col">Frame train đăng ký</th><th scope="col">Frame test định vị</th><th scope="col">PSNR</th><th scope="col">SSIM</th><th scope="col">Điểm MVS</th></tr></thead>
           <tbody>
             <!-- independent-results -->
-            <tr><td>sauna</td><td>111 / 131</td><td>7 / 19</td><td>15,58 dB</td><td>0,624</td><td>Đang chờ chạy</td></tr>
-            <tr><td>activity</td><td>117 / 131</td><td>4 / 19</td><td>14,05 dB</td><td>0,514</td><td>Đang chờ chạy</td></tr>
+            <tr><td>sauna</td><td>111 / 131</td><td>7 / 19</td><td>15,58 dB</td><td>0,624</td><td>156.722</td></tr>
+            <tr><td>activity</td><td>117 / 131</td><td>4 / 19</td><td>14,05 dB</td><td>0,514</td><td>98.731</td></tr>
             <!-- /independent-results -->
           </tbody>
         </table>
@@ -95,21 +96,23 @@
           <p>Ước lượng Sim(3) từ các cặp tâm camera đã được đưa về hệ FARO trong bước đánh giá. Tâm camera tham chiếu và phép căn chỉnh do dataset cung cấp chỉ được đọc ở bước này. Báo cáo Accuracy, Completeness, Chamfer L1 và F-score ở 2, 5 và 10 cm. Dùng point cloud hợp nhất của MVS hoặc mesh bề mặt. Chỉ số Completeness phụ thuộc vào phần mesh laser mà video đã quan sát. 2DGS được huấn luyện 7.000 bước trên mô hình SfM incremental của kokko rồi trích bề mặt bằng TSDF.</p>
         </article>
       </div>
-      <h3>Hình học trên kokko</h3>
+      <h3>Hình học so với FARO</h3>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Phương pháp</th><th scope="col">RMSE căn chỉnh</th><th scope="col">Accuracy</th><th scope="col">Completeness</th><th scope="col">Chamfer L1</th><th scope="col">F-score @ 5 cm</th></tr></thead>
           <tbody>
             <!-- geometry-results -->
-            <tr><td>Incremental · MVS</td><td>0,025 m</td><td>0,137 m</td><td>0,959 m</td><td>1,097 m</td><td>0,309</td></tr>
-            <tr><td>Global · MVS</td><td>2,189 m</td><td>0,733 m</td><td>2,834 m</td><td>3,567 m</td><td>0,000</td></tr>
-            <tr><td>Incremental · 2DGS mặc định</td><td>0,025 m</td><td>0,342 m</td><td>1,902 m</td><td>2,243 m</td><td>0,00013</td></tr>
-            <tr><td>Incremental · 2DGS trích lại mesh</td><td>0,025 m</td><td>0,463 m</td><td>0,548 m</td><td>1,011 m</td><td>0,182</td></tr>
+            <tr><td>kokko · Incremental · MVS</td><td>0,025 m</td><td>0,137 m</td><td>0,959 m</td><td>1,097 m</td><td>0,309</td></tr>
+            <tr><td>kokko · Global · MVS</td><td>2,189 m</td><td>0,733 m</td><td>2,834 m</td><td>3,567 m</td><td>0,000</td></tr>
+            <tr><td>kokko · Incremental · 2DGS mặc định</td><td>0,025 m</td><td>0,342 m</td><td>1,902 m</td><td>2,243 m</td><td>0,00013</td></tr>
+            <tr><td>kokko · Incremental · 2DGS trích lại mesh</td><td>0,025 m</td><td>0,463 m</td><td>0,548 m</td><td>1,011 m</td><td>0,182</td></tr>
+            <tr><td>sauna · Global · MVS</td><td>2,905 m</td><td>0,914 m</td><td>3,022 m</td><td>3,936 m</td><td>0,000</td></tr>
+            <tr><td>activity · Global · MVS</td><td>4,181 m</td><td>0,078 m</td><td>4,573 m</td><td>4,651 m</td><td>0,000</td></tr>
             <!-- /geometry-results -->
           </tbody>
         </table>
       </div>
-      <p>RMSE 2,189 m trên lượt global cho thấy phép Sim(3) không khớp tốt với các tâm camera tham chiếu. Đối chứng MVS và 2DGS dùng cùng mô hình SfM incremental. Accuracy và Completeness trong bảng là khoảng cách trung bình hai chiều, tính bằng mét.</p>
+      <p>Căn chỉnh Sim(3) có sai số lớn trên kokko · Global · MVS (2,189 m), sauna · Global · MVS (2,905 m), activity · Global · MVS (4,181 m). Các điểm hình học này cần được đọc cùng với sai số căn chỉnh. Đối chứng MVS và 2DGS dùng cùng mô hình SfM incremental. Accuracy và Completeness trong bảng là khoảng cách trung bình hai chiều, tính bằng mét.</p>
       <p>Trong 2DGS mặc định, ngưỡng cắt TSDF là 0,96 đơn vị SfM. Trích lại từ cùng checkpoint ở ngưỡng 12,15, tức phân vị 99 của độ sâu quan sát được từ COLMAP, cải thiện Completeness từ 1,902 m xuống 0,548 m. So với MVS, lượt trích lại phủ nhiều bề mặt hơn nhưng có sai số Accuracy lớn hơn và F-score 5 cm thấp hơn. Thử nghiệm ngưỡng này được thực hiện trên cảnh phát triển.</p>
       <figure class="geometry-figure"><img src="media/kokko-geometry.png" alt="So sánh hình học Kokko từ MVS, 2DGS mặc định và 2DGS dùng ngưỡng độ sâu SfM"><figcaption>Cùng góc nhìn và cùng khung tọa độ SfM của kokko. Dữ liệu được lấy mẫu và hiển thị trong khung cố định theo vùng trung tâm của point cloud MVS.</figcaption></figure>
       <p>Ảnh kiểm thử ở gần quỹ đạo video nên phép đo phản ánh chất lượng nội suy góc nhìn. Báo cáo số ảnh định vị được để thể hiện phạm vi của PSNR và SSIM.</p>
