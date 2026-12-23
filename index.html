@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Báo cáo đồ án xử lý ảnh về tái tạo phòng 3D từ một video RGB bằng COLMAP và Gaussian Splatting.">
+<title>Tái tạo phòng 3D · Báo cáo đồ án xử lý ảnh</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top wrap">
+  <a class="brand" href="#top">Đồ án xử lý ảnh</a>
+  <nav aria-label="Mục lục"><a href="#pipeline">Pipeline</a><a href="#experiments">Thực nghiệm</a><a href="#evaluation">Đánh giá</a></nav>
+</header>
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Báo cáo tiến độ · 23/12/2026</p>
+      <h1>Tái tạo phòng 3D<br>từ một video RGB</h1>
+      <p class="subtitle" lang="en">High-Fidelity Indoor 3D Reconstruction from Monocular RGB Video Using Structure-from-Motion and Gaussian Splatting</p>
+      <p class="status"><span></span> Chờ quyền tải ScanNet++ V2</p>
+    </div>
+  </section>
+  <div class="wrap contents">
+    <section id="pipeline">
+      <h2>Từ video đến mô hình</h2>
+      <p>Một video từ camera đơn cung cấp các quan sát RGB. Pipeline tự ước lượng nội tại, vị trí camera và điểm 3D từ những frame huấn luyện. Dữ liệu tham chiếu chỉ được đưa vào bước đánh giá sau khi dựng xong.</p>
+      <ol class="pipeline">
+        <li><strong>Video RGB</strong><span>Lấy khoảng 200 frame theo thời gian</span></li>
+        <li><strong>COLMAP SfM</strong><span>SIFT, RANSAC, tam giác hóa và bundle adjustment</span></li>
+        <li><strong>Brush 3DGS</strong><span>Gaussian PLY để xem tương tác và render ảnh</span></li>
+        <li><strong>COLMAP MVS</strong><span>PatchMatch và hợp nhất thành point cloud dày</span></li>
+      </ol>
+      <h3>Thử nghiệm chọn frame thích nghi</h3>
+      <p>Mỗi khoảng thời gian có bốn ứng viên. Baseline lấy ứng viên giữa, còn biến thể thích nghi chọn bằng độ sắc nét và chuyển động ảnh. Độ sắc nét được đo bằng phương sai Laplacian. Lucas–Kanade theo dõi góc qua hai frame và lọc track bằng kiểm tra tiến–lùi. Điểm chọn ưu tiên frame sắc nét có độ dịch chuyển vừa phải để giữ chồng lấp.</p>
+      <p>So sánh hai cách trên cùng video, số frame, tập kiểm thử, cấu hình COLMAP và ngân sách huấn luyện Brush. Chỉ điều chỉnh biến thể trên cảnh phát triển, rồi khóa cấu hình trước hai cảnh độc lập.</p>
+    </section>
+
+    <section id="experiments">
+      <h2>Thực nghiệm</h2>
+      <p>ScanNet++ cấp token cá nhân sau khi duyệt yêu cầu truy cập. Trang tải chính thức yêu cầu đăng nhập. <a href="https://scannetpp.mlsg.cit.tum.de/scannetpp/">Trang dự án ScanNet++</a></p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Scene</th><th scope="col">Vai trò</th><th scope="col">RGB</th><th scope="col">Benchmark</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>b20a261fdf</code></th><td>Phát triển baseline</td><td>Chờ quyền tải</td><td>Chưa đo</td></tr>
+            <tr><th scope="row"><code>8b5caf3398</code></th><td>Kiểm thử độc lập 1</td><td>Chờ quyền tải</td><td>Chưa đo</td></tr>
+            <tr><th scope="row"><code>39f36da05b</code></th><td>Kiểm thử độc lập 2</td><td>Chờ quyền tải</td><td>Chưa đo</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Cấu hình khởi điểm đặt cạnh dài tối đa 1.200 px, giới hạn Brush ở 750.000 Gaussian và 30.000 bước. Pipeline lấy mẫu mức dùng bộ nhớ toàn GPU mỗi 250 ms. Giá trị đó là đỉnh quan sát được và có thể bỏ lỡ các đỉnh ngắn hơn khoảng lấy mẫu.</p>
+      <div class="validation">
+        <h3>Kiểm tra kỹ thuật trên clip tự tạo</h3>
+        <p>Trong lượt chạy 32 frame, COLMAP đăng ký 28/28 frame huấn luyện và định vị được 4/4 frame giữ lại. Sau 12 bước, Brush xuất một Gaussian PLY và bốn ảnh render. Lượt kiểm tra riêng xác nhận hai cách trích frame giữ cùng bốn ảnh kiểm thử và khác nhau ở 23/28 ảnh huấn luyện. Clip này chỉ kiểm tra luồng xử lý và các đầu ra.</p>
+      </div>
+    </section>
+
+    <section id="evaluation">
+      <h2>Đánh giá hình ảnh và hình học</h2>
+      <div class="grid">
+        <article>
+          <h3>Ảnh từ góc nhìn giữ lại</h3>
+          <p>Mỗi nhóm tám khoảng thời gian giữ lại một RGB frame. SfM chỉ dùng frame huấn luyện. Sau khi cố định SfM, PnP với RANSAC định vị frame kiểm thử bằng các điểm 3D của mô hình đó. Brush nhận hai danh sách ảnh tách biệt. Báo cáo PSNR, SSIM và tỷ lệ định vị thành công. LPIPS chưa tích hợp.</p>
+        </article>
+        <article>
+          <h3>Hình học so với bản quét laser</h3>
+          <p>Ước lượng Sim(3) từ các cặp tâm camera tương ứng trong bước đánh giá. Báo cáo Accuracy, Completeness, Chamfer L1 và F-score ở 2, 5 và 10 cm. Dùng point cloud hợp nhất của MVS hoặc mesh bề mặt. 2DGS được lên lịch sau khi baseline ổn định.</p>
+        </article>
+      </div>
+      <p>Ảnh kiểm thử ở gần quỹ đạo video nên phép đo phản ánh chất lượng nội suy góc nhìn. Nếu hai cách chọn frame định vị được số ảnh kiểm thử khác nhau, so sánh PSNR và SSIM trên giao của các ảnh hợp lệ rồi công bố tỷ lệ định vị cho từng cách.</p>
+    </section>
+  </div>
+</main>
+<footer class="wrap">Đồ án xử lý ảnh · Tái tạo không gian trong nhà</footer>
+</body>
+</html>
