@@ -43,9 +43,9 @@
           <thead><tr><th scope="col">Scene</th><th scope="col">Vai trò</th><th scope="col">RGB</th><th scope="col">FARO</th><th scope="col">Baseline</th></tr></thead>
           <tbody>
             <!-- scene-results -->
-            <tr><th scope="row"><code>kokko</code></th><td>Phát triển baseline</td><td>428 ảnh đã nhập</td><td>Đang tải</td><td>Brush và MVS đã xuất mô hình</td></tr>
-            <tr><th scope="row"><code>sauna</code></th><td>Kiểm thử độc lập 1</td><td>Đang tải</td><td>Đang tải</td><td>Chờ RGB</td></tr>
-            <tr><th scope="row"><code>activity</code></th><td>Kiểm thử độc lập 2</td><td>Đang tải</td><td>Đang tải</td><td>Chờ RGB</td></tr>
+            <tr><th scope="row"><code>kokko</code></th><td>Phát triển baseline</td><td>428 ảnh</td><td>Đã nhập</td><td>Brush và MVS hoàn tất</td></tr>
+            <tr><th scope="row"><code>sauna</code></th><td>Kiểm thử độc lập 1</td><td>702 ảnh</td><td>Đang tải</td><td>Brush đã xuất PLY</td></tr>
+            <tr><th scope="row"><code>activity</code></th><td>Kiểm thử độc lập 2</td><td>759 ảnh</td><td>Đang tải</td><td>Đang chạy Brush</td></tr>
             <!-- /scene-results -->
           </tbody>
         </table>
@@ -58,16 +58,28 @@
           <thead><tr><th scope="col">Mapper COLMAP</th><th scope="col">Frame train đăng ký</th><th scope="col">Frame test định vị</th><th scope="col">PSNR</th><th scope="col">SSIM</th><th scope="col">Điểm MVS</th></tr></thead>
           <tbody>
             <tr><td>Incremental</td><td>35 / 131</td><td>7 / 19</td><td>17,75 dB</td><td>0,720</td><td>110.150</td></tr>
-            <tr><td>Global</td><td>108 / 131</td><td>10 / 19</td><td>Đang chạy</td><td>Đang chạy</td><td>Đang chạy</td></tr>
+            <tr><td>Global</td><td>108 / 131</td><td>10 / 19</td><td>17,99 dB</td><td>0,722</td><td>178.365</td></tr>
           </tbody>
         </table>
       </div>
-      <p>Hai lượt dùng cùng 150 ảnh lấy mẫu đều. Hàng incremental dùng cụm SfM lớn nhất trong bốn cụm. Hàng global có một cụm. Điểm ảnh của hàng incremental chỉ tính trên 7 ảnh kiểm thử định vị được.</p>
+      <p>Hai lượt dùng cùng 150 ảnh lấy mẫu đều. Hàng incremental dùng cụm SfM lớn nhất trong bốn cụm. Hàng global có một cụm. Điểm trong mỗi hàng tính trên ảnh kiểm thử định vị được của lượt đó. Trên 6 ảnh hợp lệ chung, PSNR của incremental và global lần lượt là 17,88 và 18,91 dB, SSIM lần lượt là 0,739 và 0,750. Đỉnh VRAM quan sát khi chạy Brush tương ứng là 1.444 và 1.615 MiB.</p>
       <div class="grid visual-comparison">
         <figure><img src="media/kokko-rgb.jpg" alt="Ảnh iPhone giữ lại của kokko"><figcaption>Ảnh iPhone giữ lại</figcaption></figure>
         <figure><img src="media/kokko-brush.jpg" alt="Ảnh kokko do Brush render từ mô hình incremental"><figcaption>Brush · Lượt incremental</figcaption></figure>
       </div>
       <p>Ví dụ lấy ảnh có PSNR trung vị trong bảy góc nhìn định vị được. Ảnh RGB thuộc <a href="https://zenodo.org/records/10230733">MuSHRoom của Xuqian Ren, CC BY 4.0</a>.</p>
+      <h3>Kiểm thử độc lập</h3>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Scene</th><th scope="col">Frame train đăng ký</th><th scope="col">Frame test định vị</th><th scope="col">PSNR</th><th scope="col">SSIM</th><th scope="col">Điểm MVS</th></tr></thead>
+          <tbody>
+            <!-- independent-results -->
+            <tr><td>sauna</td><td>111 / 131</td><td>7 / 19</td><td>15,58 dB</td><td>0,624</td><td>Đang chờ chạy</td></tr>
+            <tr><td>activity</td><td>117 / 131</td><td>4 / 19</td><td>Đang chạy</td><td>Đang chạy</td><td>Đang chờ chạy</td></tr>
+            <!-- /independent-results -->
+          </tbody>
+        </table>
+      </div>
       <!-- /measured-results -->
     </section>
 
@@ -83,6 +95,20 @@
           <p>Ước lượng Sim(3) từ các cặp tâm camera đã được đưa về hệ FARO trong bước đánh giá. Tâm camera tham chiếu và phép căn chỉnh do dataset cung cấp chỉ được đọc ở bước này. Báo cáo Accuracy, Completeness, Chamfer L1 và F-score ở 2, 5 và 10 cm. Dùng point cloud hợp nhất của MVS hoặc mesh bề mặt. Chỉ số Completeness phụ thuộc vào phần mesh laser mà video đã quan sát. 2DGS được lên lịch sau khi baseline ổn định.</p>
         </article>
       </div>
+      <h3>Hình học trên kokko</h3>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Phương pháp</th><th scope="col">RMSE căn chỉnh</th><th scope="col">Accuracy</th><th scope="col">Completeness</th><th scope="col">Chamfer L1</th><th scope="col">F-score @ 5 cm</th></tr></thead>
+          <tbody>
+            <!-- geometry-results -->
+            <tr><td>Incremental · MVS</td><td>0,025 m</td><td>0,137 m</td><td>0,959 m</td><td>1,097 m</td><td>0,309</td></tr>
+            <tr><td>Global · MVS</td><td>2,189 m</td><td>0,733 m</td><td>2,834 m</td><td>3,567 m</td><td>0,000</td></tr>
+            <tr><td>Incremental · 2DGS</td><td>Đang huấn luyện</td><td>Chưa đo</td><td>Chưa đo</td><td>Chưa đo</td><td>Chưa đo</td></tr>
+            <!-- /geometry-results -->
+          </tbody>
+        </table>
+      </div>
+      <p>RMSE 2,189 m trên lượt global cho thấy phép Sim(3) không khớp tốt với các tâm camera tham chiếu. Đối chứng MVS và 2DGS dùng cùng mô hình SfM incremental. Accuracy và Completeness trong bảng là khoảng cách trung bình hai chiều, tính bằng mét.</p>
       <p>Ảnh kiểm thử ở gần quỹ đạo video nên phép đo phản ánh chất lượng nội suy góc nhìn. Báo cáo số ảnh định vị được để thể hiện phạm vi của PSNR và SSIM.</p>
     </section>
   </div>

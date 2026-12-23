@@ -27,9 +27,9 @@ MuSHRoom ghi hình các phòng thật bằng iPhone và có mesh tham chiếu t�
 
 | Scene | Vai trò | RGB | FARO | Baseline |
 | --- | --- | --- | --- | --- |
-| `kokko` | Phát triển baseline | 428 ảnh đã nhập | Đang tải | Brush và MVS đã xuất mô hình |
-| `sauna` | Kiểm thử độc lập 1 | Đang tải | Đang tải | Chờ RGB |
-| `activity` | Kiểm thử độc lập 2 | Đang tải | Đang tải | Chờ RGB |
+| `kokko` | Phát triển baseline | 428 ảnh | Đã nhập | Brush và MVS hoàn tất |
+| `sauna` | Kiểm thử độc lập 1 | 702 ảnh | Đang tải | Brush đã xuất PLY |
+| `activity` | Kiểm thử độc lập 2 | 759 ảnh | Đang tải | Đang chạy Brush |
 
 Cấu hình lượt chạy đầu dùng cạnh ảnh tối đa 960 px cho SfM và Brush, 750.000 Gaussian, 12.000 bước huấn luyện và cạnh ảnh tối đa 640 px cho MVS. Pipeline lấy mẫu mức dùng bộ nhớ toàn GPU mỗi 250 ms.
 
@@ -38,9 +38,9 @@ Cấu hình lượt chạy đầu dùng cạnh ảnh tối đa 960 px cho SfM v�
 | Mapper COLMAP | Frame train đăng ký | Frame test định vị | PSNR | SSIM | Điểm MVS |
 | --- | --- | --- | --- | --- | --- |
 | Incremental | 35 / 131 | 7 / 19 | 17,75 dB | 0,720 | 110.150 |
-| Global | 108 / 131 | 10 / 19 | Đang chạy | Đang chạy | Đang chạy |
+| Global | 108 / 131 | 10 / 19 | 17,99 dB | 0,722 | 178.365 |
 
-Hai lượt dùng cùng 150 ảnh lấy mẫu đều. Hàng incremental dùng cụm SfM lớn nhất trong bốn cụm. Hàng global có một cụm. Điểm ảnh của hàng incremental chỉ tính trên 7 ảnh kiểm thử định vị được.
+Hai lượt dùng cùng 150 ảnh lấy mẫu đều. Hàng incremental dùng cụm SfM lớn nhất trong bốn cụm. Hàng global có một cụm. Điểm trong mỗi hàng tính trên ảnh kiểm thử định vị được của lượt đó. Trên 6 ảnh hợp lệ chung, PSNR của incremental và global lần lượt là 17,88 và 18,91 dB, SSIM lần lượt là 0,739 và 0,750. Đỉnh VRAM quan sát khi chạy Brush tương ứng là 1.444 và 1.615 MiB.
 
 ![Ảnh iPhone giữ lại của kokko](media/kokko-rgb.jpg)
 
@@ -52,6 +52,13 @@ Brush · Lượt incremental
 
 Ví dụ lấy ảnh có PSNR trung vị trong bảy góc nhìn định vị được. Ảnh RGB thuộc [MuSHRoom của Xuqian Ren, CC BY 4.0](https://zenodo.org/records/10230733).
 
+### Kiểm thử độc lập
+
+| Scene | Frame train đăng ký | Frame test định vị | PSNR | SSIM | Điểm MVS |
+| --- | --- | --- | --- | --- | --- |
+| sauna | 111 / 131 | 7 / 19 | 15,58 dB | 0,624 | Đang chờ chạy |
+| activity | 117 / 131 | 4 / 19 | Đang chạy | Đang chạy | Đang chờ chạy |
+
 ## Đánh giá hình ảnh và hình học
 
 ### Ảnh từ góc nhìn giữ lại
@@ -61,5 +68,15 @@ Mỗi nhóm tám khoảng lấy mẫu giữ lại một ảnh RGB. SfM chỉ dù
 ### Hình học so với bản quét laser
 
 Ước lượng Sim(3) từ các cặp tâm camera đã được đưa về hệ FARO trong bước đánh giá. Tâm camera tham chiếu và phép căn chỉnh do dataset cung cấp chỉ được đọc ở bước này. Báo cáo Accuracy, Completeness, Chamfer L1 và F-score ở 2, 5 và 10 cm. Dùng point cloud hợp nhất của MVS hoặc mesh bề mặt. Chỉ số Completeness phụ thuộc vào phần mesh laser mà video đã quan sát. 2DGS được lên lịch sau khi baseline ổn định.
+
+### Hình học trên kokko
+
+| Phương pháp | RMSE căn chỉnh | Accuracy | Completeness | Chamfer L1 | F-score @ 5 cm |
+| --- | --- | --- | --- | --- | --- |
+| Incremental · MVS | 0,025 m | 0,137 m | 0,959 m | 1,097 m | 0,309 |
+| Global · MVS | 2,189 m | 0,733 m | 2,834 m | 3,567 m | 0,000 |
+| Incremental · 2DGS | Đang huấn luyện | Chưa đo | Chưa đo | Chưa đo | Chưa đo |
+
+RMSE 2,189 m trên lượt global cho thấy phép Sim(3) không khớp tốt với các tâm camera tham chiếu. Đối chứng MVS và 2DGS dùng cùng mô hình SfM incremental. Accuracy và Completeness trong bảng là khoảng cách trung bình hai chiều, tính bằng mét.
 
 Ảnh kiểm thử ở gần quỹ đạo video nên phép đo phản ánh chất lượng nội suy góc nhìn. Báo cáo số ảnh định vị được để thể hiện phạm vi của PSNR và SSIM.
