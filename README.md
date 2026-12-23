@@ -12,7 +12,7 @@ MuSHRoom · Baseline ba cảnh
 
 Một video từ camera đơn cung cấp các quan sát RGB. Pipeline tự ước lượng nội tại, vị trí camera và điểm 3D từ những frame huấn luyện. Dữ liệu tham chiếu chỉ được đưa vào bước đánh giá sau khi dựng xong.
 
-1. **Video RGB** Lấy khoảng 200 frame theo thời gian
+1. **RGB iPhone** Lấy đều 150 frame từ chuỗi ảnh
 2. **COLMAP SfM** SIFT, RANSAC, tam giác hóa và bundle adjustment
 3. **Brush 3DGS** Gaussian PLY để xem tương tác và render ảnh
 4. **COLMAP MVS** PatchMatch và hợp nhất thành point cloud dày
